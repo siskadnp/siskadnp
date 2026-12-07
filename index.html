@@ -218,25 +218,32 @@ section { padding: 88px 0; }
 
 
 /* ---------- Timeline (experience) ---------- */
-.timeline { display: flex; flex-direction: column; gap: 40px; }
+.timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+.timeline::before {
+  content: ''; position: absolute; left: 35px; top: 10px; bottom: 10px; width: 2px;
+  background: var(--page-line); z-index: 0;
+}
 .tl-entry {
   position: relative;
   display: grid; grid-template-columns: 180px 1fr; gap: 28px;
-  padding-bottom: 32px; border-bottom: 1px solid var(--page-line);
+  padding: 24px 0 32px; border-bottom: 1px solid var(--page-line);
 }
+.tl-entry:first-child { padding-top: 0; }
 .tl-entry:last-child { padding-bottom: 0; border-bottom: none; }
 .tl-dot {
-  position: absolute; left: -16px; top: 6px;
-  width: 12px; height: 12px; border-radius: 50%;
+  position: absolute; left: 31px; top: 28px;
+  width: 11px; height: 11px; border-radius: 50%;
   background: var(--page-teal-700); border: 3px solid var(--page-paper);
-  display: none;
+  z-index: 1; transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+.tl-entry:first-child .tl-dot { top: 4px; }
 .tl-entry.current .tl-dot { background: var(--page-rose-500); }
+.tl-entry:hover .tl-dot { transform: scale(1.5); box-shadow: 0 0 0 6px var(--page-rose-100); }
 .tl-sidebar { display: flex; flex-direction: column; gap: 10px; }
 .tl-sidebar-logo {
   width: 72px; height: 72px; border-radius: 14px; background: #fff;
   border: 1px solid var(--page-line); display: flex; align-items: center; justify-content: center;
-  padding: 10px;
+  padding: 10px; position: relative; z-index: 1;
 }
 .tl-sidebar-logo img { width: 100%; height: 100%; object-fit: contain; }
 .tl-sidebar-period { font-size: 12.5px; color: var(--page-ink-soft); font-weight: 600; letter-spacing: 0.02em; }
@@ -321,18 +328,19 @@ section { padding: 88px 0; }
 .proj-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 @media (max-width: 920px) { .proj-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .proj-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
-.proj-extra.show { display: none; }
-.proj-grid.expanded .proj-extra.show { display: flex; }
-.proj-more-row { text-align: center; margin-top: 28px; }
-.proj-more-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: transparent; border: 1px solid var(--page-line); color: var(--page-teal-900);
-  font-size: 13.5px; font-weight: 600; padding: 10px 22px; border-radius: 999px;
-  cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease;
+.proj-card .proj-desc {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
 }
-.proj-more-btn:hover { background: var(--page-teal-050); border-color: var(--page-teal-700); }
-.proj-more-btn svg { width: 15px; height: 15px; transition: transform 0.2s ease; }
-.proj-more-btn.is-open svg { transform: rotate(180deg); }
+.proj-card.expanded .proj-desc { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.proj-read-more {
+  display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;
+  background: none; border: none; padding: 0; margin-top: -4px;
+  font-size: 12.5px; font-weight: 600; color: var(--page-teal-700);
+  cursor: pointer;
+}
+.proj-read-more:hover { color: var(--page-rose-500); }
+.proj-read-more svg { width: 12px; height: 12px; transition: transform 0.2s ease; }
+.proj-card.expanded .proj-read-more svg { transform: rotate(180deg); }
 .proj-card {
   background: #fff; border: 1px solid var(--page-line); border-radius: 16px;
   overflow: hidden; display: flex; flex-direction: column;
@@ -474,10 +482,6 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
   background: linear-gradient(90deg, var(--page-teal-700), var(--page-rose-500));
   z-index: 60; transition: width 0.1s ease-out;
 }
-
-/* timeline dot grows on hover for the entry it belongs to */
-.tl-entry { transition: transform 0.15s ease; }
-.tl-entry:hover { transform: translateX(2px); }
 
 /* strength icon gently lifts on hover */
 .strength-item { transition: transform 0.2s ease; }
@@ -930,10 +934,10 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 
         <div class="proj-cat">R&amp;D &amp; Trials</div>
         <h4>Fermentation R&amp;D — optimising trials for flavour</h4>
-        <p>Conducted a multi-factor fermentation study with the Biotransformation and Post-Harvest teams,
+        <p class="proj-desc">Conducted a multi-factor fermentation study with the Biotransformation and Post-Harvest teams,
           contributing to its execution to find the optimal fermentation treatments, at scales from 10 to
           800+ kg, linking flavour development during fermentation to final chocolate flavour attributes
-          that match consumer preferences.</p>
+          that match consumer preferences.</p><button class="proj-read-more"><span class="proj-read-label">Read more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
         <div class="proj-foot"><strong>Impact:</strong> process conditions linked to consumer-preferred flavour</div>
         </div>
       </div>
@@ -944,8 +948,8 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 
         <div class="proj-cat">R&amp;D &amp; Trials</div>
         <h4>Greenhouse drying performance study</h4>
-        <p>Benchmarked a portable greenhouse against a larger reference drying unit across day and night
-          conditions, giving the team the evidence to choose the right equipment with confidence.</p>
+        <p class="proj-desc">Benchmarked a portable greenhouse against a larger reference drying unit across day and night
+          conditions, giving the team the evidence to choose the right equipment with confidence.</p><button class="proj-read-more"><span class="proj-read-label">Read more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
         <div class="proj-foot"><strong>Impact:</strong> de-risked a future equipment investment with field data</div>
         </div>
       </div>
@@ -956,8 +960,8 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 
         <div class="proj-cat">R&amp;D &amp; Trials</div>
         <h4>Pre-treatment washing trial</h4>
-        <p>Tested whether washing beans after fermentation could shorten drying time and cut reliance on
-          wood-fired drying, which carries smoke-taint risk to flavour quality.</p>
+        <p class="proj-desc">Tested whether washing beans after fermentation could shorten drying time and cut reliance on
+          wood-fired drying, which carries smoke-taint risk to flavour quality.</p><button class="proj-read-more"><span class="proj-read-label">Read more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
         <div class="proj-foot"><strong>Impact:</strong> opened up a lower-risk drying pathway for wet-season conditions</div>
         </div>
       </div>
@@ -968,8 +972,8 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 
         <div class="proj-cat">R&amp;D &amp; Trials</div>
         <h4>Smoke-free forced-air drying</h4>
-        <p>Tested whether high-airflow, ambient-condition drying could replace smoke-exposed wood-fire methods
-          in humid growing regions, running trials across two humidity conditions.</p>
+        <p class="proj-desc">Tested whether high-airflow, ambient-condition drying could replace smoke-exposed wood-fire methods
+          in humid growing regions, running trials across two humidity conditions.</p><button class="proj-read-more"><span class="proj-read-label">Read more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
         <div class="proj-foot"><strong>Impact:</strong> defined exactly where airflow alone works, cutting smoke-taint risk in those cases</div>
         </div>
       </div>
@@ -980,8 +984,8 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 
         <div class="proj-cat">R&amp;D &amp; Trials</div>
         <h4>Bean quality &amp; storage investigation</h4>
-        <p>Investigated the storage and handling factors behind a key bean-quality defect, testing multiple
-          suspected causes against trial evidence to find out what actually mattered.</p>
+        <p class="proj-desc">Investigated the storage and handling factors behind a key bean-quality defect, testing multiple
+          suspected causes against trial evidence to find out what actually mattered.</p><button class="proj-read-more"><span class="proj-read-label">Read more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
         <div class="proj-foot"><strong>Impact:</strong> replaced guesswork with evidence-based storage guidance for the team</div>
         </div>
       </div>
@@ -992,8 +996,8 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 
         <div class="proj-cat">Equipment &amp; Scale-up</div>
         <h4>Pilot product-development lab</h4>
-        <p>Supported commissioning of lab-scale chocolate-making equipment and fine-tuned process parameters,
-          then drafted and presented the technical report to regional stakeholders.</p>
+        <p class="proj-desc">Supported commissioning of lab-scale chocolate-making equipment and fine-tuned process parameters,
+          then drafted and presented the technical report to regional stakeholders.</p><button class="proj-read-more"><span class="proj-read-label">Read more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
         <div class="proj-foot"><strong>Impact:</strong> stood up a working bench-scale line from raw bean to finished chocolate</div>
         </div>
       </div>
@@ -1004,8 +1008,8 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 
         <div class="proj-cat">Equipment &amp; Scale-up</div>
         <h4>Fermentation sensor suite</h4>
-        <p>Supported the design and field testing of a multi-sensor monitoring system, contributing data
-          collection, documentation, and reporting throughout.</p>
+        <p class="proj-desc">Supported the design and field testing of a multi-sensor monitoring system, contributing data
+          collection, documentation, and reporting throughout.</p><button class="proj-read-more"><span class="proj-read-label">Read more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
         <div class="proj-foot"><strong>Impact:</strong> helped move the team from subjective manual checks to live, real-time monitoring</div>
         </div>
       </div>
@@ -1016,66 +1020,60 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 
         <div class="proj-cat">Equipment &amp; Scale-up</div>
         <h4>Low-cost drying technology</h4>
-        <p>Supported the on-ground build and testing of a low-cost, smoke-free drying alternative designed to
-          protect bean flavour quality.</p>
+        <p class="proj-desc">Supported the on-ground build and testing of a low-cost, smoke-free drying alternative designed to
+          protect bean flavour quality.</p><button class="proj-read-more"><span class="proj-read-label">Read more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
         <div class="proj-foot"><strong>Impact:</strong> delivered a field-tested, lower-cost drying option ready to scale</div>
         </div>
       </div>
 
-      <div class="proj-card show proj-extra" data-cat="equipment">
+      <div class="proj-card show" data-cat="equipment">
         <img src="images/proj-maintenance-calibration.png" class="proj-photo" alt="Equipment calibration and maintenance">
         <div class="proj-body">
 
         <div class="proj-cat">Equipment &amp; Scale-up</div>
         <h4>Equipment maintenance &amp; calibration programme</h4>
-        <p>Scheduled and oversaw calibration, maintenance, and machine operations for 5+ pilot-scale machines,
-          performing warm-up and cleaning every two months to keep trials running without equipment surprises.</p>
+        <p class="proj-desc">Scheduled and oversaw calibration, maintenance, and machine operations for 5+ pilot-scale machines,
+          performing warm-up and cleaning every two months to keep trials running without equipment surprises.</p><button class="proj-read-more"><span class="proj-read-label">Read more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
         <div class="proj-foot"><strong>Impact:</strong> kept 5+ machines trial-ready, reducing downtime risk across the pilot lab</div>
         </div>
       </div>
 
-      <div class="proj-card show proj-extra" data-cat="data ops">
+      <div class="proj-card show" data-cat="data ops">
         <img src="images/proj-benchmarking.png" class="proj-photo" alt="Warehouse storage racks">
         <div class="proj-body">
 
         <div class="proj-cat">Data &amp; Quality</div>
         <h4>Warehouse benchmarking visits</h4>
-        <p>Visited peer company warehouses to capture temperature and humidity data and observe storage practices
-          first-hand, surfacing what worked and what didn't elsewhere.</p>
+        <p class="proj-desc">Visited peer company warehouses to capture temperature and humidity data and observe storage practices
+          first-hand, surfacing what worked and what didn't elsewhere.</p><button class="proj-read-more"><span class="proj-read-label">Read more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
         <div class="proj-foot"><strong>Impact:</strong> gave the team concrete, field-tested reference points for our own warehouse design decisions</div>
         </div>
       </div>
 
-      <div class="proj-card show proj-extra" data-cat="ops">
+      <div class="proj-card show" data-cat="ops">
         <img src="images/proj-shipment.png" class="proj-photo" alt="International sample shipment boxes">
         <div class="proj-body">
 
         <div class="proj-cat">Operations &amp; Logistics</div>
         <h4>International sample shipment programme</h4>
-        <p>Coordinate regular R&amp;D sample shipments to overseas laboratories, managing export-import
-          documentation and multi-party coordination with logistics and legal teams.</p>
+        <p class="proj-desc">Coordinate regular R&amp;D sample shipments to overseas laboratories, managing export-import
+          documentation and multi-party coordination with logistics and legal teams.</p><button class="proj-read-more"><span class="proj-read-label">Read more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
         <div class="proj-foot"><strong>Impact:</strong> delivered the site's first-ever international sample export, now a repeatable process</div>
         </div>
       </div>
 
-      <div class="proj-card show proj-extra" data-cat="data ops">
+      <div class="proj-card show" data-cat="data ops">
         <img src="images/proj-pest-management.png" class="proj-photo" alt="Pest specimens in sample vials">
         <div class="proj-body">
 
         <div class="proj-cat">Data &amp; Quality</div>
         <h4>Warehouse pest management programme</h4>
-        <p>Helped strengthen the site's pest control programme end-to-end: staged storage upgrades, facility
-          pest-proofing, vendor evaluation, and a proposed quarantine protocol for incoming samples.</p>
+        <p class="proj-desc">Helped strengthen the site's pest control programme end-to-end: staged storage upgrades, facility
+          pest-proofing, vendor evaluation, and a proposed quarantine protocol for incoming samples.</p><button class="proj-read-more"><span class="proj-read-label">Read more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
         <div class="proj-foot"><strong>Impact:</strong> a documented, zero-incident fumigation and a measurably stronger prevention system</div>
         </div>
       </div>
 
-    </div>
-    <div class="proj-more-row">
-      <button class="proj-more-btn" id="projMoreBtn">
-        <span id="projMoreLabel">Show 4 more projects</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-      </button>
     </div>
   </div>
 </section>
@@ -1487,18 +1485,15 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
   });
   if (typeof lucide !== 'undefined') { lucide.createIcons(); }
 
-  // selected-projects show more / show less
-  var projMoreBtn = document.getElementById('projMoreBtn');
-  var projMoreLabel = document.getElementById('projMoreLabel');
-  var projGridEl = document.getElementById('projGrid');
-  if (projMoreBtn) {
-    projMoreBtn.addEventListener('click', function() {
-      var isOpen = projGridEl.classList.toggle('expanded');
-      projMoreBtn.classList.toggle('is-open', isOpen);
-      projMoreLabel.textContent = isOpen ? 'Show less' : 'Show 4 more projects';
-      if (!isOpen) { projGridEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  // per-card read more / read less for project descriptions
+  document.querySelectorAll('.proj-card').forEach(function(card) {
+    var btn = card.querySelector('.proj-read-more');
+    if (!btn) return;
+    btn.addEventListener('click', function() {
+      var isOpen = card.classList.toggle('expanded');
+      btn.querySelector('.proj-read-label').textContent = isOpen ? 'Read less' : 'Read more';
     });
-  }
+  });
 
   // scroll progress bar
   var scrollProgress = document.getElementById('scrollProgress');
