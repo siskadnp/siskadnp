@@ -216,51 +216,43 @@ section { padding: 88px 0; }
 .path-step h4 { font-size: 15px; font-weight: 600; color: var(--page-teal-900); margin-bottom: 6px; }
 .path-step p { font-size: 13.5px; color: var(--page-ink-soft); }
 
-/* ---------- Experience highlight card ---------- */
-.exp-highlight {
-  background: #fff; border: 1px solid var(--page-line); border-radius: 18px;
-  padding: 28px 32px; margin-bottom: 40px;
-  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
-  box-shadow: 0 10px 30px rgba(15,61,62,0.06);
-}
-.exp-highlight-logo {
-  width: 72px; height: 72px; border-radius: 14px; background: var(--page-teal-050);
-  border: 1px solid var(--page-line); display: flex; align-items: center; justify-content: center;
-  padding: 10px; flex-shrink: 0;
-}
-.exp-highlight-logo img { width: 100%; height: 100%; object-fit: contain; }
-.exp-highlight-period {
-  font-size: 12.5px; font-weight: 700; color: var(--page-rose-500); text-transform: uppercase; letter-spacing: 0.04em;
-  padding-right: 20px; border-right: 1px solid var(--page-line); margin-right: 4px;
-}
-.exp-highlight-org { font-family: var(--page-font-display); font-size: 20px; font-weight: 600; color: var(--page-teal-900); }
-.exp-highlight-loc { font-size: 14px; color: var(--page-ink-soft); }
-@media (max-width: 640px) {
-  .exp-highlight { padding: 20px; gap: 12px; }
-  .exp-highlight-period { border-right: none; padding-right: 0; width: 100%; }
-}
 
 /* ---------- Timeline (experience) ---------- */
-.timeline { position: relative; padding-left: 28px; border-left: 2px solid var(--page-line); }
-.tl-entry { position: relative; padding-bottom: 48px; }
-.tl-entry:last-child { padding-bottom: 0; }
+.timeline { display: flex; flex-direction: column; gap: 40px; }
+.tl-entry {
+  position: relative;
+  display: grid; grid-template-columns: 180px 1fr; gap: 28px;
+  padding-bottom: 32px; border-bottom: 1px solid var(--page-line);
+}
+.tl-entry:last-child { padding-bottom: 0; border-bottom: none; }
 .tl-dot {
-  position: absolute; left: -35px; top: 4px;
-  width: 14px; height: 14px; border-radius: 50%;
+  position: absolute; left: -16px; top: 6px;
+  width: 12px; height: 12px; border-radius: 50%;
   background: var(--page-teal-700); border: 3px solid var(--page-paper);
+  display: none;
 }
 .tl-entry.current .tl-dot { background: var(--page-rose-500); }
-.tl-period { font-size: 12.5px; color: var(--page-ink-soft); font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; }
-.tl-role { font-family: var(--page-font-display); font-size: 21px; font-weight: 600; color: var(--page-teal-900); margin-top: 6px; }
-.tl-org { font-size: 14px; color: var(--page-ink-soft); margin-top: 2px; }
-.tl-head-row { display: flex; align-items: flex-start; gap: 16px; justify-content: space-between; }
-.tl-org-logo-box {
-  width: 84px; height: 84px; border-radius: 14px; background: #fff;
+.tl-sidebar { display: flex; flex-direction: column; gap: 10px; }
+.tl-sidebar-logo {
+  width: 72px; height: 72px; border-radius: 14px; background: #fff;
   border: 1px solid var(--page-line); display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0; padding: 12px;
+  padding: 10px;
 }
-.tl-org-logo-box img { width: 100%; height: 100%; object-fit: contain; }
-@media (max-width: 560px) { .tl-org-logo-box { width: 60px; height: 60px; padding: 8px; } }
+.tl-sidebar-logo img { width: 100%; height: 100%; object-fit: contain; }
+.tl-sidebar-period { font-size: 12.5px; color: var(--page-ink-soft); font-weight: 600; letter-spacing: 0.02em; }
+.tl-sidebar-org { font-size: 13px; color: var(--page-ink-soft); line-height: 1.4; }
+.tl-content { min-width: 0; }
+.tl-current-badge {
+  display: inline-flex; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  background: var(--page-rose-100); color: var(--page-rose-500); padding: 4px 12px; border-radius: 999px;
+  margin-bottom: 10px;
+}
+.tl-role { font-family: var(--page-font-display); font-size: 21px; font-weight: 600; color: var(--page-teal-900); }
+@media (max-width: 720px) {
+  .tl-entry { grid-template-columns: 1fr; gap: 14px; }
+  .tl-sidebar { flex-direction: row; align-items: center; gap: 14px; }
+  .tl-sidebar-logo { width: 52px; height: 52px; flex-shrink: 0; }
+}
 .tl-tags { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 16px; }
 .tl-tag {
   font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
@@ -329,6 +321,18 @@ section { padding: 88px 0; }
 .proj-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 @media (max-width: 920px) { .proj-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .proj-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+.proj-extra.show { display: none; }
+.proj-grid.expanded .proj-extra.show { display: flex; }
+.proj-more-row { text-align: center; margin-top: 28px; }
+.proj-more-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; border: 1px solid var(--page-line); color: var(--page-teal-900);
+  font-size: 13.5px; font-weight: 600; padding: 10px 22px; border-radius: 999px;
+  cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease;
+}
+.proj-more-btn:hover { background: var(--page-teal-050); border-color: var(--page-teal-700); }
+.proj-more-btn svg { width: 15px; height: 15px; transition: transform 0.2s ease; }
+.proj-more-btn.is-open svg { transform: rotate(180deg); }
 .proj-card {
   background: #fff; border: 1px solid var(--page-line); border-radius: 16px;
   overflow: hidden; display: flex; flex-direction: column;
@@ -472,9 +476,8 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 }
 
 /* timeline dot grows on hover for the entry it belongs to */
-.tl-entry { transition: transform 0.2s ease; }
-.tl-dot { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-.tl-entry:hover .tl-dot { transform: scale(1.4); box-shadow: 0 0 0 6px var(--page-rose-100); }
+.tl-entry { transition: transform 0.15s ease; }
+.tl-entry:hover { transform: translateX(2px); }
 
 /* strength icon gently lifts on hover */
 .strength-item { transition: transform 0.2s ease; }
@@ -669,23 +672,17 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
       <div class="section-kicker">Experience</div>
       <h2>Nearly three years coordinating R&amp;D on the ground.</h2>
     </div>
-    <div class="exp-highlight reveal">
-      <div class="exp-highlight-logo"><img src="images/logo-mdlz.png" alt="Mondelēz International logo"></div>
-      <div class="exp-highlight-period">Feb 2024 — Present</div>
-      <div class="exp-highlight-org">Mondelēz International</div>
-      <div class="exp-highlight-loc">Pasuruan, Indonesia</div>
-    </div>
     <div class="timeline">
       <div class="tl-entry current">
         <div class="tl-dot"></div>
-        <div class="tl-head-row">
-          <div>
-            <div class="tl-period">Feb 2024 — Present</div>
-            <div class="tl-role">R&amp;D Project Coordinator</div>
-            <div class="tl-org">Mondelēz International · Pasuruan, East Java</div>
-          </div>
-          <div class="tl-org-logo-box"><img src="images/logo-mdlz.png" alt="Mondelēz International logo"></div>
+        <div class="tl-sidebar">
+          <div class="tl-sidebar-logo"><img src="images/logo-mdlz.png" alt="Mondelēz International logo"></div>
+          <div class="tl-sidebar-period">Feb 2024 — Present</div>
+          <div class="tl-sidebar-org">Mondelēz International · Pasuruan, East Java</div>
         </div>
+        <div class="tl-content">
+            <div class="tl-current-badge">Current role</div>
+            <div class="tl-role">R&amp;D Project Coordinator</div>
         <div class="tl-tags">
           <span class="tl-tag">Trial Execution</span>
           <span class="tl-tag rose">Field Coordination</span>
@@ -728,18 +725,18 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
         <ul class="tl-list">
           <li>Received the <strong>"Execute with Excellence" Award</strong> and 6 further internal recognitions in under 3 years, for trial execution, logistics coordination, and process improvement.</li>
         </ul>
+        </div>
       </div>
 
       <div class="tl-entry">
         <div class="tl-dot"></div>
-        <div class="tl-head-row">
-          <div>
-            <div class="tl-period">Feb 2023 — Apr 2023</div>
-            <div class="tl-role">Laboratory Analyst, Body Butter Formulation (Personal Care)</div>
-            <div class="tl-org">Bioindustry Laboratory, University of Brawijaya · Malang, East Java</div>
-          </div>
-          <div class="tl-org-logo-box"><img src="images/logo-ub.png" alt="Universitas Brawijaya logo"></div>
+        <div class="tl-sidebar">
+          <div class="tl-sidebar-logo"><img src="images/logo-ub.png" alt="Universitas Brawijaya logo"></div>
+          <div class="tl-sidebar-period">Feb 2023 — Apr 2023</div>
+          <div class="tl-sidebar-org">Bioindustry Laboratory, University of Brawijaya · Malang, East Java</div>
         </div>
+        <div class="tl-content">
+            <div class="tl-role">Laboratory Analyst, Body Butter Formulation (Personal Care)</div>
         <div class="tl-tags">
           <span class="tl-tag">Formulation</span>
           <span class="tl-tag rose">Laboratory Practice</span>
@@ -747,18 +744,18 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
         <ul class="tl-list">
           <li>Developed a body butter formulation project, maintaining good laboratory practice from materials preparation through testing.</li>
         </ul>
+        </div>
       </div>
 
       <div class="tl-entry">
         <div class="tl-dot"></div>
-        <div class="tl-head-row">
-          <div>
-            <div class="tl-period">Oct 2021 — Aug 2022</div>
-            <div class="tl-role">Laboratory Researcher, OPEFB Waste Delignification</div>
-            <div class="tl-org">Bioindustry Laboratory, University of Brawijaya · Malang, East Java</div>
-          </div>
-          <div class="tl-org-logo-box"><img src="images/logo-ub.png" alt="Universitas Brawijaya logo"></div>
+        <div class="tl-sidebar">
+          <div class="tl-sidebar-logo"><img src="images/logo-ub.png" alt="Universitas Brawijaya logo"></div>
+          <div class="tl-sidebar-period">Oct 2021 — Aug 2022</div>
+          <div class="tl-sidebar-org">Bioindustry Laboratory, University of Brawijaya · Malang, East Java</div>
         </div>
+        <div class="tl-content">
+            <div class="tl-role">Laboratory Researcher, OPEFB Waste Delignification</div>
         <div class="tl-tags">
           <span class="tl-tag">Applied Research</span>
           <span class="tl-tag rose">Data Analysis</span>
@@ -767,18 +764,18 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
           <li>Ran 10+ research tests (microbial, lignocellulosic, and antioxidant analyses) across 10+ laboratory instruments, from sample prep through measurement.</li>
           <li>Analysed 500+ data points from 6 experimental treatments using a nested design in Excel and SPSS.</li>
         </ul>
+        </div>
       </div>
 
       <div class="tl-entry">
         <div class="tl-dot"></div>
-        <div class="tl-head-row">
-          <div>
-            <div class="tl-period">Jan 2019 — Jun 2021</div>
-            <div class="tl-role">Laboratory Assistant, 6 Practicum Subjects</div>
-            <div class="tl-org">Faculty of Agricultural Technology, University of Brawijaya · Malang, East Java</div>
-          </div>
-          <div class="tl-org-logo-box"><img src="images/logo-ub.png" alt="Universitas Brawijaya logo"></div>
+        <div class="tl-sidebar">
+          <div class="tl-sidebar-logo"><img src="images/logo-ub.png" alt="Universitas Brawijaya logo"></div>
+          <div class="tl-sidebar-period">Jan 2019 — Jun 2021</div>
+          <div class="tl-sidebar-org">Faculty of Agricultural Technology, University of Brawijaya · Malang, East Java</div>
         </div>
+        <div class="tl-content">
+            <div class="tl-role">Laboratory Assistant, 6 Practicum Subjects</div>
         <div class="tl-tags">
           <span class="tl-tag">Teaching &amp; Mentoring</span>
           <span class="tl-tag rose">Lab Instruments</span>
@@ -795,18 +792,18 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
           <li>Taught 45+ practitioners per class, operating lab instruments and mentoring weekly for deeper understanding.</li>
           <li>Coordinated with 8+ fellow lab assistants and achieved an average practicum score above 90% of standard.</li>
         </ul>
+        </div>
       </div>
 
       <div class="tl-entry">
         <div class="tl-dot"></div>
-        <div class="tl-head-row">
-          <div>
-            <div class="tl-period">May 2020 — Oct 2020</div>
-            <div class="tl-role">Research Assistant</div>
-            <div class="tl-org">Research and Community Service Institute, University of Brawijaya · Malang, East Java</div>
-          </div>
-          <div class="tl-org-logo-box"><img src="images/logo-lppm-ub.png" alt="LPPM UB logo"></div>
+        <div class="tl-sidebar">
+          <div class="tl-sidebar-logo"><img src="images/logo-lppm-ub.png" alt="LPPM UB logo"></div>
+          <div class="tl-sidebar-period">May 2020 — Oct 2020</div>
+          <div class="tl-sidebar-org">Research and Community Service Institute, University of Brawijaya · Malang, East Java</div>
         </div>
+        <div class="tl-content">
+            <div class="tl-role">Research Assistant</div>
         <div class="tl-tags">
           <span class="tl-tag">Applied Research</span>
           <span class="tl-tag rose">Systems &amp; Database</span>
@@ -815,18 +812,18 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
           <li>Coordinated weekly with the research leader on the direction of the applied research.</li>
           <li>Built a raw material management information system using Bill of Material (BOM) and a spreadsheet-based database to support operational service, identify Halal raw materials, and improve consumer services.</li>
         </ul>
+        </div>
       </div>
 
       <div class="tl-entry">
         <div class="tl-dot"></div>
-        <div class="tl-head-row">
-          <div>
-            <div class="tl-period">Jan 2021 — Feb 2021</div>
-            <div class="tl-role">Field Work Practice / Internship (Production &amp; Waste Treatment)</div>
-            <div class="tl-org">PT Perkebunan Nusantara XII Kebun Bangelan · Malang, East Java</div>
-          </div>
-          <div class="tl-org-logo-box"><img src="images/logo-ptpn-xii.png" alt="PT Perkebunan Nusantara XII logo"></div>
+        <div class="tl-sidebar">
+          <div class="tl-sidebar-logo"><img src="images/logo-ptpn-xii.png" alt="PT Perkebunan Nusantara XII logo"></div>
+          <div class="tl-sidebar-period">Jan 2021 — Feb 2021</div>
+          <div class="tl-sidebar-org">PT Perkebunan Nusantara XII Kebun Bangelan · Malang, East Java</div>
         </div>
+        <div class="tl-content">
+            <div class="tl-role">Field Work Practice / Internship (Production &amp; Waste Treatment)</div>
         <div class="tl-tags">
           <span class="tl-tag">Field Work</span>
           <span class="tl-tag rose">Waste Treatment</span>
@@ -835,7 +832,9 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
           <li>Observed 3 types of solid waste treatment and utilisation (WTP) in robusta coffee bean processing.</li>
           <li>Built mass balance calculations for solid waste from 2 different robusta coffee bean processing lines to support better utilisation.</li>
         </ul>
+        </div>
       </div>
+
     </div>
   </div>
 </section>
@@ -895,21 +894,20 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 
     <div class="featured-card">
       <div>
-        <div class="featured-eyebrow">Fermentation R&amp;D · Flavour development</div>
-        <h3>Optimising trials for flavour</h3>
-        <p>Conducted a multi-factor fermentation study with the Biotransformation and Post-Harvest teams,
-          contributing to its execution to find the optimal fermentation treatments, at scales from 10 to
-          800+ kg. The results link flavour development during fermentation to final chocolate flavour
-          attributes that match consumer preferences.</p>
+        <div class="featured-eyebrow">Company recognition · Process optimisation</div>
+        <h3>Finding a faster, more efficient drying process</h3>
+        <p>Led a trial to find a better balance between fermentation time and drying time for cocoa beans —
+          designing the study, running it on the ground, and presenting the findings and recommendation
+          directly to R&amp;D stakeholders. The work was recognised internally for its impact on process efficiency.</p>
       </div>
       <div class="featured-visual">
-        <img src="images/proj-fermentation-flavour.png" class="featured-photo" alt="Fermentation trial discussion with stakeholders">
+        <img src="images/proj-featured-drying.png" class="featured-photo" alt="Cocoa beans drying trial trays">
         <div class="featured-inner">
         <div class="featured-visual-label">What the role involved</div>
         <div class="featured-chip-row">
-          <div class="featured-chip"><span class="icon-wrap dark" data-lucide-icon="flask-conical" style="width:22px;height:22px;"></span>Multi-factor trial design</div>
-          <div class="featured-chip"><span class="icon-wrap dark" data-lucide-icon="scale" style="width:22px;height:22px;"></span>10–800+ kg scale-up</div>
-          <div class="featured-chip"><span class="icon-wrap dark" data-lucide-icon="bar-chart-3" style="width:22px;height:22px;"></span>Flavour-outcome analysis</div>
+          <div class="featured-chip"><span class="icon-wrap dark" data-lucide-icon="pencil-ruler" style="width:22px;height:22px;"></span>Trial design</div>
+          <div class="featured-chip"><span class="icon-wrap dark" data-lucide-icon="sprout" style="width:22px;height:22px;"></span>Field execution</div>
+          <div class="featured-chip"><span class="icon-wrap dark" data-lucide-icon="bar-chart-3" style="width:22px;height:22px;"></span>Data analysis</div>
           <div class="featured-chip"><span class="icon-wrap dark" data-lucide-icon="presentation" style="width:22px;height:22px;"></span>Stakeholder presentation</div>
         </div>
         </div>
@@ -925,6 +923,20 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
     </div>
 
     <div class="proj-grid" id="projGrid">
+
+      <div class="proj-card show" data-cat="trials">
+        <img src="images/proj-fermentation-flavour.png" class="proj-photo" alt="Fermentation trial discussion with stakeholders">
+        <div class="proj-body">
+
+        <div class="proj-cat">R&amp;D &amp; Trials</div>
+        <h4>Fermentation R&amp;D — optimising trials for flavour</h4>
+        <p>Conducted a multi-factor fermentation study with the Biotransformation and Post-Harvest teams,
+          contributing to its execution to find the optimal fermentation treatments, at scales from 10 to
+          800+ kg, linking flavour development during fermentation to final chocolate flavour attributes
+          that match consumer preferences.</p>
+        <div class="proj-foot"><strong>Impact:</strong> process conditions linked to consumer-preferred flavour</div>
+        </div>
+      </div>
 
       <div class="proj-card show" data-cat="trials">
         <img src="images/proj-greenhouse-drying.png" class="proj-photo" alt="Portable greenhouse drying tent">
@@ -1010,7 +1022,7 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
         </div>
       </div>
 
-      <div class="proj-card show" data-cat="equipment">
+      <div class="proj-card show proj-extra" data-cat="equipment">
         <img src="images/proj-maintenance-calibration.png" class="proj-photo" alt="Equipment calibration and maintenance">
         <div class="proj-body">
 
@@ -1022,7 +1034,7 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
         </div>
       </div>
 
-      <div class="proj-card show" data-cat="data ops">
+      <div class="proj-card show proj-extra" data-cat="data ops">
         <img src="images/proj-benchmarking.png" class="proj-photo" alt="Warehouse storage racks">
         <div class="proj-body">
 
@@ -1034,7 +1046,7 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
         </div>
       </div>
 
-      <div class="proj-card show" data-cat="ops">
+      <div class="proj-card show proj-extra" data-cat="ops">
         <img src="images/proj-shipment.png" class="proj-photo" alt="International sample shipment boxes">
         <div class="proj-body">
 
@@ -1046,7 +1058,7 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
         </div>
       </div>
 
-      <div class="proj-card show" data-cat="data ops">
+      <div class="proj-card show proj-extra" data-cat="data ops">
         <img src="images/proj-pest-management.png" class="proj-photo" alt="Pest specimens in sample vials">
         <div class="proj-body">
 
@@ -1058,6 +1070,12 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
         </div>
       </div>
 
+    </div>
+    <div class="proj-more-row">
+      <button class="proj-more-btn" id="projMoreBtn">
+        <span id="projMoreLabel">Show 4 more projects</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
     </div>
   </div>
 </section>
@@ -1468,6 +1486,19 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
     el.appendChild(i);
   });
   if (typeof lucide !== 'undefined') { lucide.createIcons(); }
+
+  // selected-projects show more / show less
+  var projMoreBtn = document.getElementById('projMoreBtn');
+  var projMoreLabel = document.getElementById('projMoreLabel');
+  var projGridEl = document.getElementById('projGrid');
+  if (projMoreBtn) {
+    projMoreBtn.addEventListener('click', function() {
+      var isOpen = projGridEl.classList.toggle('expanded');
+      projMoreBtn.classList.toggle('is-open', isOpen);
+      projMoreLabel.textContent = isOpen ? 'Show less' : 'Show 4 more projects';
+      if (!isOpen) { projGridEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  }
 
   // scroll progress bar
   var scrollProgress = document.getElementById('scrollProgress');
