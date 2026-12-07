@@ -253,12 +253,24 @@ section { padding: 88px 0; }
 .tl-list li::before { content: '—'; position: absolute; left: 0; color: var(--page-rose-500); }
 
 /* ---------- Projects ---------- */
-.beyond-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.beyond-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 @media (max-width: 920px) { .beyond-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .beyond-grid { grid-template-columns: 1fr; } }
-.beyond-card { background: #fff; border: 1px solid var(--page-line); border-radius: 14px; overflow: hidden; }
-.beyond-card .beyond-photo { width: 100%; height: 160px; object-fit: cover; object-position: center 25%; }
-.beyond-card .beyond-body { padding: 22px; }
+@media (max-width: 480px) { .beyond-grid { grid-template-columns: 1fr; } }
+.beyond-card {
+  background: #fff; border: 1px solid var(--page-line); border-radius: 14px; overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.beyond-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(15,61,62,0.12); }
+.beyond-card .beyond-photo-wrap { position: relative; overflow: hidden; }
+.beyond-card .beyond-photo { width: 100%; height: 130px; object-fit: cover; object-position: center 25%; display: block; transition: transform 0.3s ease; }
+.beyond-card:hover .beyond-photo { transform: scale(1.08); }
+.beyond-card .beyond-photo-wrap::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(15,61,62,0.25) 100%);
+}
+.beyond-card .beyond-body { padding: 16px; }
+.beyond-card h4 { font-size: 14.5px !important; }
+.beyond-card p { font-size: 12.5px !important; line-height: 1.5 !important; }
 .beyond-period { font-size: 11.5px; font-weight: 700; color: var(--page-teal-700); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px; }
 .beyond-card h4 { font-family: var(--page-font-display); font-size: 16px; font-weight: 600; color: var(--page-teal-900); margin-bottom: 8px; line-height: 1.3; }
 .beyond-card p { font-size: 13.5px; color: var(--page-ink-soft); }
@@ -424,9 +436,37 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 .fade-in { opacity: 0; transform: translateY(10px); }
 .fade-in.in { opacity: 1; transform: none; transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
 @media (prefers-reduced-motion: reduce) { .fade-in { opacity: 1; transform: none; transition: none; } }
+
+/* scroll-reveal: sections fade/rise into view as the user scrolls */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
+.reveal.revealed { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+/* scroll progress bar */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: linear-gradient(90deg, var(--page-teal-700), var(--page-rose-500));
+  z-index: 60; transition: width 0.1s ease-out;
+}
+
+/* timeline dot grows on hover for the entry it belongs to */
+.tl-entry { transition: transform 0.2s ease; }
+.tl-dot { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.tl-entry:hover .tl-dot { transform: scale(1.4); box-shadow: 0 0 0 6px var(--page-rose-100); }
+
+/* strength icon gently lifts on hover */
+.strength-item { transition: transform 0.2s ease; }
+.strength-item:hover { transform: translateY(-3px); }
+.strength-item:hover .icon-wrap.teal { background: var(--page-teal-700); color: #fff; transition: background 0.2s ease, color 0.2s ease; }
+
+/* gallery item image zooms slightly on hover */
+.gallery-item img { transition: transform 0.3s ease; }
+.gallery-item:hover img { transform: scale(1.05); }
 </style>
 </head>
 <body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
 
 <nav class="nav">
   <div class="nav-inner">
@@ -517,9 +557,9 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 <!-- WHAT I BRING -->
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="section-kicker">What I bring</div>
-      <h2>Five strengths that keep research moving from idea to execution.</h2>
+      <h2>Six strengths that keep research moving from idea to execution.</h2>
       <p>I sit between scientists, engineers, vendors, and the field — translating plans into trials that
         actually run, and results into decisions people can act on.</p>
     </div>
@@ -561,7 +601,7 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 <!-- PROCESS -->
 <section class="path-section">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="section-kicker">How I work</div>
       <h2>A repeatable path from a research question to a result people trust.</h2>
     </div>
@@ -603,7 +643,7 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 <!-- EXPERIENCE -->
 <section id="experience">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="section-kicker">Experience</div>
       <h2>Nearly three years coordinating R&amp;D on the ground.</h2>
     </div>
@@ -631,6 +671,7 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
           <li>Executed 20+ R&amp;D trials, each with multiple objectives to plan, run, and keep on timeline — from protocol design and sample collection through data analysis and findings presentation.</li>
           <li>Assisted scientists in analysing samples for moisture content and quality metrics, maintaining accurate records in QuickBase.</li>
           <li>Captured images, video, and structured data during trials to support documentation and reporting.</li>
+          <li>Scheduled and oversaw calibration, maintenance, and machine operations for 5+ pilot-scale machines, performing warm-up and cleaning once every two months to keep trials running smoothly.</li>
         </ul>
 
         <div class="tl-sub">Logistics, Vendor &amp; Export Coordination</div>
@@ -774,14 +815,14 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 <!-- BEYOND THE CORE -->
 <section style="background: var(--page-teal-050);">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="section-kicker">Beyond the core</div>
       <h2>Leadership and community activities alongside the day job.</h2>
       <p>Organising, representing, and connecting people — on top of the R&amp;D work itself.</p>
     </div>
     <div class="beyond-grid">
       <div class="beyond-card">
-        <img src="images/townhall.png" class="beyond-photo" alt="Townhall team">
+        <div class="beyond-photo-wrap"><img src="images/townhall.png" class="beyond-photo" alt="Townhall team"></div>
         <div class="beyond-body">
         <div class="beyond-period">Q3 2026</div>
         <h4>Townhall Liaison Officer</h4>
@@ -789,7 +830,7 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
         </div>
       </div>
       <div class="beyond-card">
-        <img src="images/xrm-1.png" class="beyond-photo" alt="XRM virtual R&D symposium">
+        <div class="beyond-photo-wrap"><img src="images/xrm-1.png" class="beyond-photo" alt="XRM virtual R&D symposium"></div>
         <div class="beyond-body">
         <div class="beyond-period">Aug 2025 — Present</div>
         <h4>Extended Reality Metaverse (XRM) Community</h4>
@@ -797,15 +838,15 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
         </div>
       </div>
       <div class="beyond-card">
-        <img src="images/dei-1.png" class="beyond-photo" alt="DEI Community gathering">
+        <div class="beyond-photo-wrap"><img src="images/dei-1.png" class="beyond-photo" alt="DEI Community gathering"></div>
         <div class="beyond-body">
-        <div class="beyond-period">Jun 2024 — Present</div>
+        <div class="beyond-period">Jun 2024 — Aug 2025</div>
         <h4>Diversity, Equity &amp; Inclusion Community</h4>
         <p>Guide colleagues toward inclusive practices and mutual respect; led cultural and engagement initiatives including an interfaith gathering and a sustainability-and-culture celebration.</p>
         </div>
       </div>
 <div class="beyond-card">
-        <img src="images/totally-random.png" class="beyond-photo" alt="Totally Random Chat session">
+        <div class="beyond-photo-wrap"><img src="images/totally-random.png" class="beyond-photo" alt="Totally Random Chat session"></div>
         <div class="beyond-body">
         <div class="beyond-period">Jun 2024 — Present</div>
         <h4>Totally Random Participant</h4>
@@ -819,7 +860,7 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 <!-- PROJECTS -->
 <section id="projects">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="section-kicker">Selected projects</div>
       <h2>Each one brings research, coordination, and quality together.</h2>
     </div>
@@ -862,9 +903,9 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 
         <div class="proj-cat">R&amp;D &amp; Trials</div>
         <h4>Greenhouse drying performance study</h4>
-        <p>Compared a portable greenhouse against a larger reference unit for cocoa drying, tracking temperature
-          and humidity across day and night conditions to inform equipment choice.</p>
-        <div class="proj-foot">Outcome: clearer equipment specification for future drying setups</div>
+        <p>Benchmarked a portable greenhouse against a larger reference drying unit across day and night
+          conditions, giving the team the evidence to choose the right equipment with confidence.</p>
+        <div class="proj-foot"><strong>Impact:</strong> de-risked a future equipment investment with field data</div>
         </div>
       </div>
 
@@ -874,9 +915,9 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 
         <div class="proj-cat">R&amp;D &amp; Trials</div>
         <h4>Pre-treatment washing trial</h4>
-        <p>Tested whether washing beans after fermentation could accelerate drying and reduce reliance on
-          wood-fired drying, which can carry smoke taint risk.</p>
-        <div class="proj-foot">Outcome: a lower-risk drying pathway for wet-season conditions</div>
+        <p>Tested whether washing beans after fermentation could shorten drying time and cut reliance on
+          wood-fired drying, which carries smoke-taint risk to flavour quality.</p>
+        <div class="proj-foot"><strong>Impact:</strong> opened up a lower-risk drying pathway for wet-season conditions</div>
         </div>
       </div>
 
@@ -886,9 +927,9 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 
         <div class="proj-cat">R&amp;D &amp; Trials</div>
         <h4>Smoke-free forced-air drying</h4>
-        <p>Explored whether high-airflow, ambient-condition drying could replace smoke-exposed wood-fire drying
-          methods used in humid growing regions, testing across two humidity conditions.</p>
-        <div class="proj-foot">Outcome: identified where airflow alone is enough, and where it isn't</div>
+        <p>Tested whether high-airflow, ambient-condition drying could replace smoke-exposed wood-fire methods
+          in humid growing regions, running trials across two humidity conditions.</p>
+        <div class="proj-foot"><strong>Impact:</strong> defined exactly where airflow alone works, cutting smoke-taint risk in those cases</div>
         </div>
       </div>
 
@@ -898,9 +939,9 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 
         <div class="proj-cat">R&amp;D &amp; Trials</div>
         <h4>Bean quality &amp; storage investigation</h4>
-        <p>Investigated the storage and handling factors that affect a key bean-quality indicator, testing
-          multiple causes against trial evidence to separate what matters from what doesn't.</p>
-        <div class="proj-foot">Outcome: evidence-based storage guidance for quality control</div>
+        <p>Investigated the storage and handling factors behind a key bean-quality defect, testing multiple
+          suspected causes against trial evidence to find out what actually mattered.</p>
+        <div class="proj-foot"><strong>Impact:</strong> replaced guesswork with evidence-based storage guidance for the team</div>
         </div>
       </div>
 
@@ -912,7 +953,7 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
         <h4>Pilot product-development lab</h4>
         <p>Supported commissioning of lab-scale chocolate-making equipment and fine-tuned process parameters,
           then drafted and presented the technical report to regional stakeholders.</p>
-        <div class="proj-foot">Outcome: a working bench-scale line from raw bean to finished chocolate</div>
+        <div class="proj-foot"><strong>Impact:</strong> stood up a working bench-scale line from raw bean to finished chocolate</div>
         </div>
       </div>
 
@@ -923,8 +964,8 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
         <div class="proj-cat">Equipment &amp; Scale-up</div>
         <h4>Fermentation sensor suite</h4>
         <p>Supported the design and field testing of a multi-sensor monitoring system, contributing data
-          collection, documentation, and reporting to move from manual checks to real-time monitoring.</p>
-        <div class="proj-foot">Outcome: supported the shift from subjective checks to live data</div>
+          collection, documentation, and reporting throughout.</p>
+        <div class="proj-foot"><strong>Impact:</strong> helped move the team from subjective manual checks to live, real-time monitoring</div>
         </div>
       </div>
 
@@ -936,7 +977,19 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
         <h4>Low-cost drying technology</h4>
         <p>Supported the on-ground build and testing of a low-cost, smoke-free drying alternative designed to
           protect bean flavour quality.</p>
-        <div class="proj-foot">Outcome: a field-tested, lower-cost drying option</div>
+        <div class="proj-foot"><strong>Impact:</strong> delivered a field-tested, lower-cost drying option ready to scale</div>
+        </div>
+      </div>
+
+      <div class="proj-card show" data-cat="equipment">
+        <img src="images/proj-maintenance-calibration.png" class="proj-photo" alt="Equipment calibration and maintenance">
+        <div class="proj-body">
+
+        <div class="proj-cat">Equipment &amp; Scale-up</div>
+        <h4>Equipment maintenance &amp; calibration programme</h4>
+        <p>Scheduled and oversaw calibration, maintenance, and machine operations for 5+ pilot-scale machines,
+          performing warm-up and cleaning every two months to keep trials running without equipment surprises.</p>
+        <div class="proj-foot"><strong>Impact:</strong> kept 5+ machines trial-ready, reducing downtime risk across the pilot lab</div>
         </div>
       </div>
 
@@ -946,9 +999,9 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 
         <div class="proj-cat">Data &amp; Quality</div>
         <h4>Warehouse benchmarking visits</h4>
-        <p>Visited peer company warehouses to capture temperature and humidity data and observe storage practices,
-          informing improvements to our own warehouse design.</p>
-        <div class="proj-foot">Outcome: concrete reference points for storage design decisions</div>
+        <p>Visited peer company warehouses to capture temperature and humidity data and observe storage practices
+          first-hand, surfacing what worked and what didn't elsewhere.</p>
+        <div class="proj-foot"><strong>Impact:</strong> gave the team concrete, field-tested reference points for our own warehouse design decisions</div>
         </div>
       </div>
 
@@ -960,7 +1013,7 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
         <h4>International sample shipment programme</h4>
         <p>Coordinate regular R&amp;D sample shipments to overseas laboratories, managing export-import
           documentation and multi-party coordination with logistics and legal teams.</p>
-        <div class="proj-foot">Includes the site's first-ever international sample export</div>
+        <div class="proj-foot"><strong>Impact:</strong> delivered the site's first-ever international sample export, now a repeatable process</div>
         </div>
       </div>
 
@@ -972,7 +1025,7 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
         <h4>Warehouse pest management programme</h4>
         <p>Helped strengthen the site's pest control programme end-to-end: staged storage upgrades, facility
           pest-proofing, vendor evaluation, and a proposed quarantine protocol for incoming samples.</p>
-        <div class="proj-foot">Outcome: a documented, zero-incident fumigation and a stronger prevention system</div>
+        <div class="proj-foot"><strong>Impact:</strong> a documented, zero-incident fumigation and a measurably stronger prevention system</div>
         </div>
       </div>
 
@@ -983,7 +1036,7 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 <!-- SKILLS -->
 <section id="skills" style="background: var(--page-teal-050);">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="section-kicker">Skills</div>
       <h2>Coordination depth, with the data and quality sense to back it up.</h2>
     </div>
@@ -1034,7 +1087,7 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 <!-- TRAINING -->
 <section id="training">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="section-kicker">Training</div>
       <h2>Continuous learning in quality, safety, and lab systems.</h2>
     </div>
@@ -1191,7 +1244,7 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
           <div class="award-dot"></div>
           <div>
             <h5>BRAVOS! "Do What's Right"</h5>
-            <div class="award-meta">Hosted a company Townhall in front of senior leadership · 2026</div>
+            <div class="award-meta">Hosted a company Townhall in front of senior leadership · Dec 2024</div>
           </div>
         </li>
       </ul>
@@ -1256,7 +1309,7 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
 <!-- RECOGNITION GALLERY -->
 <section id="gallery">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="section-kicker">In their own words</div>
       <h2>Recognition certificates and team documentation.</h2>
       <p>A closer look at the company recognitions and safety team charter mentioned above.</p>
@@ -1378,6 +1431,31 @@ footer { text-align: center; padding: 28px 0; font-size: 12.5px; color: var(--pa
     el.appendChild(i);
   });
   if (typeof lucide !== 'undefined') { lucide.createIcons(); }
+
+  // scroll progress bar
+  var scrollProgress = document.getElementById('scrollProgress');
+  function updateScrollProgress() {
+    var h = document.documentElement;
+    var scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    if (scrollProgress) { scrollProgress.style.width = scrolled + '%'; }
+  }
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
+  // scroll-reveal: fade/rise sections into view as the user scrolls down
+  if ('IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(function(el) { revealObserver.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('revealed'); });
+  }
 
   // recognition gallery lightbox
   var galleryItems = document.querySelectorAll('.gallery-item');
